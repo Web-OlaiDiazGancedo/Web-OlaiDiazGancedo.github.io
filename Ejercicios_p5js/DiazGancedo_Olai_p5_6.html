@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 6 - Mi póster de fútbol</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(800, 500);
+  background(220, 245, 220);
+  noStroke();
+
+  // Título
+  textSize(28);
+  textAlign(CENTER, TOP);
+  fill(0, 100, 40);
+  text("EL FÚTBOL", 320, 16);
+
+  // Subtítulo
+  textSize(16);
+  fill(0, 80, 180);
+  text("Un deporte lleno de emoción", 320, 52);
+
+  // Esquina superior izquierda
+  textSize(12);
+  fill(0);
+  textAlign(LEFT, TOP);
+  text("El deporte número 1", 6, 6);
+
+  // Esquina superior derecha
+  textAlign(RIGHT, TOP);
+  text("Pasión", 634, 6);
+
+  // Esquina inferior izquierda
+  textAlign(LEFT, BOTTOM);
+  text("Alegrías", 6, 354);
+
+  // Esquina inferior derecha
+  textAlign(RIGHT, BOTTOM);
+  text("Compañerismo", 634, 354);
+
+  // Centro
+  textAlign(CENTER, CENTER);
+  text("JUGAR, LUCHAR Y GANAR", 320, 180);
+}
+</script>
+</body>
+</html>
+
+
