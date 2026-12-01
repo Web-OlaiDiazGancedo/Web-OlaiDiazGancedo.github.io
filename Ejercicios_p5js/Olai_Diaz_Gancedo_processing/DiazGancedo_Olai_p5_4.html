@@ -1,0 +1,43 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 4 - Dibujo de una cara</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(400, 400);
+  background(255);
+
+  // Solo dibujamos los contornos.
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+
+  // 1. Contorno de la cara.
+  circle(200, 200, 210);
+
+  // 2. Ojo izquierdo.
+  fill(0);
+  circle(165, 175, 22);
+
+  // 3. Ojo derecho.
+  circle(235, 175, 22);
+
+  // 4. Ceja izquierda.
+  noFill();
+  arc(160, 157, 35, 18, PI, TWO_PI);
+
+  // 5. Ceja derecha.
+  arc(240, 157, 35, 18, PI, TWO_PI);
+
+  // 6. Boca sonriente.
+  arc(200, 210, 120, 75, 0, PI);
+}
+</script>
+</body>
+</html>
