@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 5 - Mi creación estática</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(800, 600);
+  background(178,255,255);
+
+  // 1. Fondo y elementos lejanos.
+  noStroke(); 
+  fill(0,255,0);
+  circle(0,700,1000);
+  circle(800,700,1000); 
+  rect(200,400,800,400);
+
+  fill(128, 64, 0);
+  rect(500,200,50,100);
+  rect(100,130,50,100);
+
+  fill(6, 64, 43);
+  circle(525,165,100);
+  circle(125,95,100);
+   fill(255,255,0);
+  circle(700,50,150);
+
+
+  // 2. Casa principal.
+  noStroke();
+  fill(215,200,100);
+  rect(120,400,300,250);
+
+  // Tejado.
+  fill(180,40,30);
+  triangle(100,400,440,400,270,270);
+
+  // Ventanas.
+  fill(100,200,255);
+  rect(150,440,65,65);
+  rect(325,440,65,65);
+
+  // Marcos de las ventanas.
+  stroke(255);
+  strokeWeight(5);
+  line(182,440,182,505);
+  line(150,472,215,472);
+  line(357,440,357,505);
+  line(325,472,390,472);
+
+  // Puerta.
+  noStroke();
+  fill(120,65,30);
+  rect(240,510,60,140);
+
+  // Pomo de la puerta.
+  fill(255,215,0);
+  circle(287,580,8);
+}
+</script>
+</body>
+</html>

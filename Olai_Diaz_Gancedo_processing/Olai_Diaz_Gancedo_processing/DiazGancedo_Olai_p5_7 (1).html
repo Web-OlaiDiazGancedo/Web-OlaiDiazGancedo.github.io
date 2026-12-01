@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 7 - Cara sencilla</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(600, 400);
+  background(255);
+
+  // Variables adaptables
+  let centroX = width / 2;
+  let centroY = height / 2;
+  let diametro = height * 0.70;
+  let separacion = diametro * 0.20;
+  let tamOjo = diametro * 0.08;
+
+  // Cabeza
+  noFill();
+  stroke(0);
+  strokeWeight(3);
+  circle(centroX, centroY, diametro);
+
+  // Ojos
+  fill(0);
+  circle(centroX - separacion,
+         centroY - diametro * 0.12, tamOjo);
+
+  circle(centroX + separacion,
+         centroY - diametro * 0.12, tamOjo);
+
+  // Boca sonriente
+  noFill();
+  stroke(0);
+  strokeWeight(4);
+  arc(centroX,
+      centroY + diametro * 0.05,
+      diametro * 0.50,
+      diametro * 0.35,
+      0, PI);
+}
+</script>
+</body>
+</html>
