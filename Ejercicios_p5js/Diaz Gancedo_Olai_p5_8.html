@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 8 - Sol y Luna</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// Declaración de variables
+let xSol, ySol, dSol;
+let xLuna, yLuna, dLuna;
+
+function setup() {
+  createCanvas(800, 400);
+
+  // Inicialización de las variables del sol
+  xSol = width * 0.25;
+  ySol = height * 0.35;
+  dSol = height * 0.25;
+
+  // Variables derivadas de las del sol
+  xLuna = width * 0.75;
+  yLuna = ySol;       // La luna está a la misma altura.
+  dLuna = dSol / 2;   // La luna mide la mitad que el sol.
+
+  // Fondo del cielo
+  background(120, 190, 240);
+
+  noStroke();
+
+  // Sol
+  fill(255, 190, 0);
+  circle(xSol, ySol, dSol);
+
+  // Luna
+  fill(240, 240, 220);
+  circle(xLuna, yLuna, dLuna);
+
+  // Montañas
+  fill(80, 140, 100);
+  triangle(0, 320, 200, 180, 400, 320);
+  triangle(250, 320, 500, 190, 750, 320);
+  triangle(550, 320, 700, 220, 800, 320);
+
+  // Suelo
+  fill(50, 120, 70);
+  rect(0, 320, width, 80);
+}
+
+</script>
+</body>
+</html>
