@@ -1,161 +1,43 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 10 — Funciones y botones</title>
-
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background-color: #f4f4f4;
-        }
-
-        h1 {
-            color: black;
-        }
-
-        p {
-            font-size: 18px;
-        }
-
-  
-        .botones {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        button {
-            padding: 12px 18px;
-            font-size: 16px;
-            cursor: pointer;
-
-            background-color: white;
-            color: black;
-
-            border: 2px solid black;
-            border-radius: 5px;
-
-
-    </style>
-
+  <meta charset="UTF-8">
+  <title>Práctica 8 - Variables y geometría</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 </head>
-
 <body>
+<script>
+// 1. DECLARACIÓN de variables: no tienen valor inicial.
+let xSol, ySol, dSol;
+let xLuna, yLuna, dLuna;
 
-    <h1>Ejercicio 10 — Funciones y botones</h1>
+function setup() {
+  createCanvas(800, 400);
 
-    <p>
-        En esta página se usan botones para ejecutar diferentes funciones en JavaScript.
-    </p>
+  // 2. INICIALIZACIÓN usando width y height.
+  xSol = width * 0.25;    // 25 % del ancho.
+  ySol = height * 0.35;   // 35 % del alto.
+  dSol = height * 0.20;   // 20 % del alto.
 
-    <div class="botones">
+  // 3. Variables derivadas: dependen de otras.
+  xLuna = width * 0.75;   // 75 % del ancho.
+  yLuna = ySol;           // Misma altura que el sol.
+  dLuna = dSol / 2;       // Mitad de diámetro del sol.
 
-        <button onclick="saludar()">
-            Saludar
-        </button>
+  // 4. Dibujo estático.
+  background(180, 220, 250);
+  noStroke();
 
-        <button onclick="sumarDosNumeros()">
-            Sumar dos números
-        </button>
+  fill(255, 205, 0);
+  circle(xSol, ySol, dSol);
 
-        <button onclick="calcularEdad()">
-            Calcular año de nacimiento
-        </button>
+  fill(220, 225, 235);
+  circle(xLuna, yLuna, dLuna);
+}
+</script>
+</body>
+</html>
 
-        <button onclick="comprobarMayorEdad()">
-            Comprobar mayoría de edad
-        </button>
-
-        <button onclick="comprobarNota()">
-            Comprobar nota
-        </button>
-
-    </div>
-
-    <script>
-
-
-        function saludar() {
-
-            alert(
-                "Hola. Has ejecutado la función saludar."
-            );
-        }
-
-
-        function sumarDosNumeros() {
-
-            var numero1 = Number(
-                prompt("Introduce el primer número")
-            );
-
-            var numero2 = Number(
-                prompt("Introduce el segundo número")
-            );
-
-            var suma = numero1 + numero2;
-
-            alert(
-                "El resultado de la suma es: " + suma
-            );
-        }
-
-        function calcularEdad() {
-
-            var edad = Number(
-                prompt("Introduce tu edad")
-            );
-
-            var anioActual = 2026;
-
-            var fechaNacimiento = anioActual - edad;
-
-            alert(
-                "Tu año aproximado de nacimiento es: "
-                + fechaNacimiento
-            );
-        }
-
-
-        function comprobarMayorEdad() {
-
-            var edad = Number(
-                prompt("Introduce tu edad")
-            );
-
-            if (edad >= 18) {
-
-                alert("Eres mayor de edad.");
-
-            } else {
-
-                alert("Eres menor de edad.");
-            }
-        }
-
-        function comprobarNota() {
-
-            var nota = Number(
-                prompt("Introduce tu nota")
-            );
-
-            if (nota >= 5) {
-
-                alert("Has aprobado.");
-
-            } else {
-
-                alert("Has suspendido.");
-            }
-        }
-
-    </script>
 
 </body>
 
