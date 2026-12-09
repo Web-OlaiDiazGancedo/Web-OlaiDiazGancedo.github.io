@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 11 - Nube</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// Variables globales de la nube
+let xNube, yNube, vNube, S;
+let dLateral, xIzq, xDer;
+
+function setup() {
+
+  // 1. Inicialización de la nube
+  createCanvas(800, 400);
+
+  S = min(width, height) * 0.20;
+
+  xNube = -S;
+  yNube = height * 0.30;
+  vNube = width / 400;
+
+  // Tamaño de los círculos laterales
+  dLateral = S * 0.70;
+}
+
+function draw() {
+
+  // 2. Dibujo del paisaje
+  background(120, 190, 240);
+
+  noStroke();
+
+  // Montañas
+  fill(80, 140, 100);
+
+  triangle(0, 320, 250, 220, 500, 320);
+  triangle(350, 320, 600, 220, 800, 320);
+
+  // Suelo
+  fill(50, 120, 70);
+  rect(0, 320, width, 80);
+
+  // 3. Cálculo de posiciones derivadas
+  xIzq = xNube - S * 0.40;
+  xDer = xNube + S * 0.40;
+
+  // 4. Dibujo de la nube
+  fill(255);
+
+  circle(xIzq, yNube, dLateral);
+  circle(xDer, yNube, dLateral);
+  circle(xNube, yNube, S);
+
+  // 5. Actualización del movimiento
+  xNube = xNube + vNube;
+}
+
+</script>
+</body>
+</html>
