@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 10 - Sol y Luna</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// Variables globales del sol
+let xSol, ySol, vSol, dSol, rSol;
+
+// Variables globales de la luna
+let xLuna, yLuna, vLuna, dLuna, rLuna;
+
+function setup() {
+
+  // 1. Inicialización del sol
+  createCanvas(800, 400);
+
+  dSol = height * 0.25;
+  rSol = dSol / 2;
+
+  xSol = -rSol;
+  ySol = height * 0.35;
+  vSol = width / 400;
+
+  // 2. Inicialización de la luna
+  dLuna = dSol / 2;
+  rLuna = dLuna / 2;
+
+  xLuna = -rLuna;
+  yLuna = ySol + height * 0.20;
+  vLuna = vSol / 2;
+}
+
+function draw() {
+
+  // 3. Dibujo de la escena
+  background(120, 190, 240);
+
+  noStroke();
+
+  // Montañas
+  fill(80, 140, 100);
+
+  triangle(0, 320, 250, 220, 500, 320);
+  triangle(350, 320, 600, 220, 800, 320);
+
+  // Suelo
+  fill(50, 120, 70);
+  rect(0, 320, width, 80);
+
+  // 4. Dibujo del sol
+  fill(255, 190, 0);
+  circle(xSol, ySol, dSol);
+
+  // 5. Dibujo de la luna
+  fill(240, 240, 220);
+  circle(xLuna, yLuna, dLuna);
+
+  // 6. Actualización del movimiento
+  xSol = xSol + vSol;
+  xLuna = xLuna + vLuna;
+}
+
+</script>
+</body>
+</html>
