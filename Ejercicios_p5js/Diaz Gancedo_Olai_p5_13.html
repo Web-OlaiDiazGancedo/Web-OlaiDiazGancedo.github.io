@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 13 - La Tierra comienza a orbitar</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+// PRÁCTICA 13: Sistema Solar.
+// Solo la Tierra se mueve alrededor del Sol.
+
+// 1. VARIABLES GENERALES.
+let centroX, centroY, escala, diametroSol;
+
+// 2. VARIABLES DE MERCURIO.
+let radioMercurio, diametroMercurio, anguloMercurio;
+let xMercurio, yMercurio;
+
+// 3. VARIABLES DE VENUS.
+let radioVenus, diametroVenus, anguloVenus;
+let xVenus, yVenus;
+
+// 4. VARIABLES DE LA TIERRA.
+let radioTierra, diametroTierra, anguloTierra;
+let xTierra, yTierra;
+let velocidadTierra;
+
+// 5. VARIABLES DE MARTE.
+let radioMarte, diametroMarte, anguloMarte;
+let xMarte, yMarte;
+
+// 6. VARIABLES DE JÚPITER.
+let radioJupiter, diametroJupiter, anguloJupiter;
+let xJupiter, yJupiter;
+
+// 7. VARIABLES DE SATURNO.
+let radioSaturno, diametroSaturno, anguloSaturno;
+let xSaturno, ySaturno;
+
+// 8. VARIABLES DE URANO.
+let radioUrano, diametroUrano, anguloUrano;
+let xUrano, yUrano;
+
+// 9. VARIABLES DE NEPTUNO.
+let radioNeptuno, diametroNeptuno, anguloNeptuno;
+let xNeptuno, yNeptuno;
+
+
+// FUNCIÓN SETUP.
+function setup() {
+
+  // 10. CREAMOS EL LIENZO.
+  createCanvas(800, 800);
+
+  // CALCULAMOS EL CENTRO DEL SOL.
+  centroX = width / 2;
+  centroY = height / 2;
+  escala = min(width, height);
+
+  // DIÁMETRO DEL SOL.
+  diametroSol = escala * 0.08;
+
+
+  // 11. INICIALIZAMOS MERCURIO.
+  radioMercurio = escala * 0.11;
+  diametroMercurio = escala * 0.012;
+  anguloMercurio = 0;
+
+
+  // 12. INICIALIZAMOS VENUS.
+  radioVenus = escala * 0.15;
+  diametroVenus = escala * 0.020;
+  anguloVenus = PI / 4;
+
+
+  // 13. INICIALIZAMOS LA TIERRA.
+  radioTierra = escala * 0.20;
+  diametroTierra = diametroSol * 0.28;
+  anguloTierra = PI / 2;
+  velocidadTierra = 0.01;
+
+
+  // 14. INICIALIZAMOS MARTE.
+  radioMarte = escala * 0.245;
+  diametroMarte = escala * 0.014;
+  anguloMarte = 3 * PI / 4;
+
+
+  // 15. INICIALIZAMOS JÚPITER.
+  radioJupiter = escala * 0.30;
+  diametroJupiter = escala * 0.0525;
+  anguloJupiter = PI;
+
+
+  // 16. INICIALIZAMOS SATURNO.
+  radioSaturno = escala * 0.365;
+  diametroSaturno = escala * 0.0425;
+  anguloSaturno = 5 * PI / 4;
+
+
+  // 17. INICIALIZAMOS URANO.
+  radioUrano = escala * 0.425;
+  diametroUrano = escala * 0.030;
+  anguloUrano = 3 * PI / 2;
+
+
+  // 18. INICIALIZAMOS NEPTUNO.
+  radioNeptuno =
