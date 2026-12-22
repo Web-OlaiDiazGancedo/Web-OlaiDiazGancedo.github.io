@@ -9,7 +9,8 @@
 <body>
 <script>
 // PRÁCTICA 13: Sistema Solar.
-// Solo la Tierra se mueve alrededor del Sol.
+// El Sol y los ocho planetas.
+// Solo la Tierra se mueve.
 
 // 1. VARIABLES GENERALES.
 let centroX, centroY, escala, diametroSol;
@@ -107,4 +108,108 @@ function setup() {
 
 
   // 18. INICIALIZAMOS NEPTUNO.
-  radioNeptuno =
+  radioNeptuno = escala * 0.465;
+  diametroNeptuno = escala * 0.030;
+  anguloNeptuno = 7 * PI / 4;
+
+}
+
+
+// FUNCIÓN DRAW.
+function draw() {
+
+  // 19. DIBUJAMOS EL FONDO.
+  background(12, 20, 43);
+
+
+  // 20. DIBUJAMOS TODAS LAS ÓRBITAS.
+  noFill();
+  stroke(90);
+
+  circle(centroX, centroY, 2 * radioMercurio);
+  circle(centroX, centroY, 2 * radioVenus);
+  circle(centroX, centroY, 2 * radioTierra);
+  circle(centroX, centroY, 2 * radioMarte);
+  circle(centroX, centroY, 2 * radioJupiter);
+  circle(centroX, centroY, 2 * radioSaturno);
+  circle(centroX, centroY, 2 * radioUrano);
+  circle(centroX, centroY, 2 * radioNeptuno);
+
+
+  // 21. DIBUJAMOS EL SOL.
+  noStroke();
+  fill(255, 210, 0);
+  circle(centroX, centroY, diametroSol);
+
+
+  // 22. CALCULAMOS Y DIBUJAMOS MERCURIO.
+  xMercurio = centroX + cos(anguloMercurio) * radioMercurio;
+  yMercurio = centroY + sin(anguloMercurio) * radioMercurio;
+
+  fill(165, 165, 165);
+  circle(xMercurio, yMercurio, diametroMercurio);
+
+
+  // 23. CALCULAMOS Y DIBUJAMOS VENUS.
+  xVenus = centroX + cos(anguloVenus) * radioVenus;
+  yVenus = centroY + sin(anguloVenus) * radioVenus;
+
+  fill(230, 190, 130);
+  circle(xVenus, yVenus, diametroVenus);
+
+
+  // 24. CALCULAMOS Y DIBUJAMOS LA TIERRA.
+  xTierra = centroX + cos(anguloTierra) * radioTierra;
+  yTierra = centroY + sin(anguloTierra) * radioTierra;
+
+  fill(50, 140, 230);
+  circle(xTierra, yTierra, diametroTierra);
+
+
+  // 25. CALCULAMOS Y DIBUJAMOS MARTE.
+  xMarte = centroX + cos(anguloMarte) * radioMarte;
+  yMarte = centroY + sin(anguloMarte) * radioMarte;
+
+  fill(220, 70, 50);
+  circle(xMarte, yMarte, diametroMarte);
+
+
+  // 26. CALCULAMOS Y DIBUJAMOS JÚPITER.
+  xJupiter = centroX + cos(anguloJupiter) * radioJupiter;
+  yJupiter = centroY + sin(anguloJupiter) * radioJupiter;
+
+  fill(210, 160, 110);
+  circle(xJupiter, yJupiter, diametroJupiter);
+
+
+  // 27. CALCULAMOS Y DIBUJAMOS SATURNO.
+  xSaturno = centroX + cos(anguloSaturno) * radioSaturno;
+  ySaturno = centroY + sin(anguloSaturno) * radioSaturno;
+
+  fill(220, 190, 120);
+  circle(xSaturno, ySaturno, diametroSaturno);
+
+
+  // 28. CALCULAMOS Y DIBUJAMOS URANO.
+  xUrano = centroX + cos(anguloUrano) * radioUrano;
+  yUrano = centroY + sin(anguloUrano) * radioUrano;
+
+  fill(100, 210, 220);
+  circle(xUrano, yUrano, diametroUrano);
+
+
+  // 29. CALCULAMOS Y DIBUJAMOS NEPTUNO.
+  xNeptuno = centroX + cos(anguloNeptuno) * radioNeptuno;
+  yNeptuno = centroY + sin(anguloNeptuno) * radioNeptuno;
+
+  fill(50, 80, 200);
+  circle(xNeptuno, yNeptuno, diametroNeptuno);
+
+
+  // 30. ACTUALIZAMOS EL ÁNGULO DE LA TIERRA.
+  anguloTierra = anguloTierra + velocidadTierra;
+
+}
+</script>
+</body>
+</html>
